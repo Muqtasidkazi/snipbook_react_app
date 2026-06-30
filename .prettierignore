@@ -1,0 +1,5 @@
+.expo
+coverage
+node_modules
+_sdk56_scaffold
+pnpm-lock.yaml
