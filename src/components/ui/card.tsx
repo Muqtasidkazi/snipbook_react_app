@@ -1,10 +1,15 @@
 import type { PropsWithChildren } from 'react';
+import type { ViewProps } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { colors, radii, shadows, spacing } from '@/theme/tokens';
 
-export function Card({ children }: PropsWithChildren) {
-  return <View style={styles.card}>{children}</View>;
+export function Card({ children, style, ...props }: PropsWithChildren<ViewProps>) {
+  return (
+    <View {...props} style={[styles.card, style]}>
+      {children}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -12,9 +17,9 @@ const styles = StyleSheet.create({
     gap: spacing[3],
     padding: spacing[5],
     borderWidth: 1,
-    borderColor: colors.graphite,
+    borderColor: colors.border,
     borderRadius: radii.large,
-    backgroundColor: colors.charcoal,
+    backgroundColor: colors.deepSlate,
     ...shadows.card,
   },
 });

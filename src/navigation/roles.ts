@@ -6,6 +6,7 @@ import { isUserRole } from '@/types/session';
 export function roleHomeHref(role: UserRole | unknown): Href {
   if (!isUserRole(role)) return '/(auth)';
   if (role === 'customer') return '/(customer)';
-  if (role === 'barber') return '/(professional)';
-  return '/(owner)';
+  if (role === 'barber' || role === 'salon_staff') return '/(professional)';
+  if (role === 'salon_owner') return '/(owner)';
+  return '/(auth)/unsupported-role';
 }

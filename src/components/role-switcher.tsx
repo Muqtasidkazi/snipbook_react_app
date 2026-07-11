@@ -10,11 +10,12 @@ import type { UserRole } from '@/types/session';
 
 import { Button, Card, Text } from './ui';
 
-const roles: UserRole[] = ['customer', 'barber', 'owner', 'admin'];
+const developmentRoles: UserRole[] = ['customer', 'barber', 'salon_staff', 'salon_owner'];
 
 export function RoleSwitcher() {
   const { t } = useTranslation('common');
   const activeRole = useSessionStore((state) => state.activeRole);
+  const availableRoles = useSessionStore((state) => state.availableRoles);
   const switchRole = useSessionStore((state) => state.switchRole);
   if (environment.appEnv === 'production') return null;
 
@@ -22,7 +23,7 @@ export function RoleSwitcher() {
     <Card>
       <Text variant="label">{t('roleSwitcher')}</Text>
       <View style={styles.roles}>
-        {roles.map((role) => (
+        {(availableRoles.length ? availableRoles : developmentRoles).map((role) => (
           <Button
             key={role}
             variant={activeRole === role ? 'primary' : 'ghost'}

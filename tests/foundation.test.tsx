@@ -5,6 +5,7 @@ import { Text } from '@/components/ui';
 import { i18n } from '@/localization/i18n';
 import { roleHomeHref } from '@/navigation/roles';
 import { AppProviders } from '@/providers/app-providers';
+import { normalizeIdentity, normalizePhone } from '@/auth/identity';
 
 function QueryConsumer() {
   const client = useQueryClient();
@@ -31,7 +32,21 @@ describe('application foundation', () => {
   it('maps roles and rejects an invalid role safely', () => {
     expect(roleHomeHref('customer')).toBe('/(customer)');
     expect(roleHomeHref('barber')).toBe('/(professional)');
-    expect(roleHomeHref('owner')).toBe('/(owner)');
+    expect(roleHomeHref('salon_staff')).toBe('/(professional)');
+    expect(roleHomeHref('salon_owner')).toBe('/(owner)');
+    expect(roleHomeHref('platform_admin')).toBe('/(auth)/unsupported-role');
     expect(roleHomeHref('not-a-role')).toBe('/(auth)');
+  });
+
+  it('normalizes Indian phone input for backend authentication', () => {
+    expect(normalizePhone('98765 43210')).toBe('+919876543210');
+    expect(normalizeIdentity('9876543210')).toEqual({
+      type: 'phone',
+      value: '+919876543210',
+    });
+    expect(normalizeIdentity('USER@EXAMPLE.COM')).toEqual({
+      type: 'email',
+      value: 'user@example.com',
+    });
   });
 });

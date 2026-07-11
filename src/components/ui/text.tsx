@@ -10,6 +10,8 @@ export function Text({ variant = 'body', color = colors.ivory, style, ...props }
   return <NativeText {...props} style={[styles.base, styles[variant], { color }, style]} />;
 }
 
+export const AppText = Text;
+
 const styles = StyleSheet.create({
   base: { fontFamily: typography.family.regular },
   body: { fontSize: typography.size.body, lineHeight: typography.lineHeight.body },

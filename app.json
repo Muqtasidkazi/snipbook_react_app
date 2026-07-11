@@ -13,6 +13,7 @@
     },
     "android": {
       "package": "com.snipbook.app",
+      "usesCleartextTraffic": true,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -29,6 +30,11 @@
       "expo-router",
       "expo-localization",
       "expo-secure-store",
+      [
+        "expo-location",
+        { "locationWhenInUsePermission": "Allow SnipBook to find salons near you." }
+      ],
+      ["expo-notifications", { "defaultChannel": "appointments" }],
       [
         "expo-splash-screen",
         {
